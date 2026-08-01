@@ -1,0 +1,40 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Auto System Hub",
+   LoadingTitle = "Initializing...",
+   LoadingSubtitle = "Rayfield UI",
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil,
+      FileName = "AutoHub"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "noinvitelink",
+      RememberJoins = true
+   },
+   KeySystem = false
+})
+
+local MainTab = Window:CreateTab("Main Settings", 4483362458)
+
+local AutoEnabled = false
+
+MainTab:CreateToggle({
+   Name = "Enable Auto Run",
+   CurrentValue = false,
+   Flag = "AutoServiceToggle",
+   Callback = function(Value)
+      AutoEnabled = Value
+      
+      if AutoEnabled then
+         task.spawn(function()
+            while AutoEnabled do
+               task.wait()
+               Game:GetService("Players").LocalPlayer:WaitForChild("Runservice") 
+            end
+         end)
+      end
+   end,
+})
